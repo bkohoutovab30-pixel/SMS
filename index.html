@@ -953,7 +953,7 @@ function renderContacts() {
         <span class="person-main">
 
           <span class="person-name">
-            ${escapeHtml(contact.name)}
+            ${escapeHtml(contact.name || "Bez jména")}
           </span>
 
           <span class="person-meta">
@@ -1318,7 +1318,6 @@ downloadBatch.addEventListener("click", () => {
     message: smsText,
     recipients: chosen.map(contact => ({
       name: contact.name,
-      personalNumber: "",
       phone: contact.phone
     }))
   };
