@@ -154,7 +154,7 @@ class MainActivity : ComponentActivity() {
         if (slotTwo.size != 1) return null
         val sim = slotTwo.single()
         val carrier = sim.carrierName?.toString()?.uppercase() ?: ""
-        val isO2 = carrier.contains("O2") || (sim.mcc == 230 && sim.mnc == "02")
+        val isO2 = carrier.contains("O2") || (sim.mcc == 230 && sim.mnc == 2)
         return if (isO2) sim.subscriptionId else null
     }
 
