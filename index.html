@@ -660,21 +660,11 @@ dialog::backdrop{
             id="search"
             class="search"
             type="search"
-            placeholder="Hledat podle jména nebo osobního čísla…"
+            placeholder="Hledat podle jména nebo telefonu…"
             aria-label="Hledat příjemce"
             disabled
           >
 
-          <select
-            id="center"
-            class="select"
-            aria-label="Filtrovat středisko"
-            disabled
-          >
-            <option value="">
-              Všechna střediska
-            </option>
-          </select>
 
         </div>
 
@@ -844,9 +834,6 @@ const peopleElement =
 const search =
   document.getElementById("search");
 
-const center =
-  document.getElementById("center");
-
 const toggleAll =
   document.getElementById("toggleAll");
 
@@ -929,34 +916,6 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
-function rebuildCenters() {
-  const previousValue = center.value;
-
-  const centers = [
-    ...new Set(
-      contacts
-        .map(contact => contact.center)
-        .filter(Boolean)
-    )
-  ].sort((a, b) => a.localeCompare(b, "cs"));
-
-  center.innerHTML =
-    '<option value="">Všechna střediska</option>';
-
-  centers.forEach(centerName => {
-    const option = document.createElement("option");
-
-    option.value = centerName;
-    option.textContent = centerName;
-
-    center.appendChild(option);
-  });
-
-  if (centers.includes(previousValue)) {
-    center.value = previousValue;
-  }
-}
-
 function renderContacts() {
   if (!contacts.length) {
     peopleElement.innerHTML =
@@ -998,14 +957,9 @@ function renderContacts() {
           </span>
 
           <span class="person-meta">
-            Os. č. ${escapeHtml(contact.personalNumber)}
-            · ${escapeHtml(contact.phone)}
+            ${escapeHtml(contact.phone)}
           </span>
 
-        </span>
-
-        <span class="tag">
-          ${escapeHtml(contact.center || "Bez střediska")}
         </span>
 
       </label>
@@ -1036,24 +990,15 @@ function applyFilters() {
     .trim()
     .toLocaleLowerCase("cs-CZ");
 
-  const selectedCenter = center.value;
-
   contacts.forEach(contact => {
     const searchText =
       (
         contact.name +
         " " +
-        contact.personalNumber +
-        " " +
         contact.phone
       ).toLocaleLowerCase("cs-CZ");
 
-    contact.visible =
-      searchText.includes(query) &&
-      (
-        !selectedCenter ||
-        contact.center === selectedCenter
-      );
+    contact.visible = searchText.includes(query);
   });
 
   renderContacts();
@@ -1144,36 +1089,19 @@ excelFile.addEventListener("change", async event => {
     const headers =
       rows[0].map(normalizeHeader);
 
-    const requiredHeaders = [
-      "JMÉNO A PŘÍJMENÍ",
-      "OS. Č.",
-      "TELEFON",
-      "STŘEDISKO"
-    ];
-
-    const missingHeaders =
-      requiredHeaders.filter(
-        required => !headers.includes(required)
-      );
-
-    if (missingHeaders.length) {
-      throw new Error(
-        "V Excelu chybí sloupce: " +
-        missingHeaders.join(", ")
-      );
-    }
-
-    const nameIndex =
-      headers.indexOf("JMÉNO A PŘÍJMENÍ");
-
-    const personalNumberIndex =
-      headers.indexOf("OS. Č.");
-
     const phoneIndex =
       headers.indexOf("TELEFON");
 
-    const centerIndex =
-      headers.indexOf("STŘEDISKO");
+    const nameIndex =
+      headers.indexOf("JMÉNO") >= 0
+        ? headers.indexOf("JMÉNO")
+        : headers.indexOf("JMÉNO A PŘÍJMENÍ");
+
+    if (phoneIndex < 0) {
+      throw new Error(
+        "V Excelu chybí povinný sloupec TELEFON."
+      );
+    }
 
     const allRows =
       rows.slice(1).filter(row =>
@@ -1195,18 +1123,8 @@ excelFile.addEventListener("change", async event => {
       const name =
         String(row[nameIndex] ?? "").trim();
 
-      const personalNumber =
-        String(row[personalNumberIndex] ?? "").trim();
-
       const originalPhone =
         String(row[phoneIndex] ?? "").trim();
-
-      const employeeCenter =
-        String(row[centerIndex] ?? "").trim();
-
-      if (!name && !personalNumber) {
-        return;
-      }
 
       if (!originalPhone) {
         skippedWithoutPhone++;
@@ -1229,11 +1147,9 @@ excelFile.addEventListener("change", async event => {
       seenPhones.add(phone);
 
       contacts.push({
-        id: `${personalNumber}-${rowIndex}`,
-        name: name || "Bez jména",
-        personalNumber,
+        id: `recipient-${rowIndex}`,
+        name: name || "",
         phone,
-        center: employeeCenter,
         selected: false,
         visible: true
       });
@@ -1250,10 +1166,7 @@ excelFile.addEventListener("change", async event => {
       a.name.localeCompare(b.name, "cs")
     );
 
-    rebuildCenters();
-
     search.disabled = false;
-    center.disabled = false;
     toggleAll.disabled = false;
 
     appStatus.textContent =
@@ -1291,7 +1204,6 @@ excelFile.addEventListener("change", async event => {
     contacts = [];
 
     search.disabled = true;
-    center.disabled = true;
     toggleAll.disabled = true;
 
     appStatus.textContent =
@@ -1315,11 +1227,6 @@ excelFile.addEventListener("change", async event => {
 
 search.addEventListener(
   "input",
-  applyFilters
-);
-
-center.addEventListener(
-  "change",
   applyFilters
 );
 
@@ -1411,7 +1318,7 @@ downloadBatch.addEventListener("click", () => {
     message: smsText,
     recipients: chosen.map(contact => ({
       name: contact.name,
-      personalNumber: contact.personalNumber,
+      personalNumber: "",
       phone: contact.phone
     }))
   };
