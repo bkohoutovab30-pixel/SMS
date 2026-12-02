@@ -15,10 +15,10 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.ComponentActivity
 import org.json.JSONObject
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : ComponentActivity() {
     private data class Recipient(val name: String, val phone: String)
     private var messageText: String = ""
     private var recipients: List<Recipient> = emptyList()
