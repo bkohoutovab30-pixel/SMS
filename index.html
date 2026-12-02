@@ -575,7 +575,7 @@ dialog::backdrop{
 
 <header>
   <div class="brand">
-    <div class="logo">K</div>
+    <div class="logo">SMS</div>
 
     <div>
       <h1>SMS</h1>
@@ -593,7 +593,7 @@ dialog::backdrop{
   <div class="intro">
     <div>
       <h2>Nová SMS</h2>
-      <p>Načti kontakty, vyber příjemce a připrav zprávu pro telefon.</p>
+      <p>Pokaždé nahraj aktuální Excel tabulku, vyber příjemce a připrav SMS.</p>
     </div>
 
     <div class="demo">
@@ -610,7 +610,7 @@ dialog::backdrop{
           <h3>Příjemci</h3>
 
           <div class="sub">
-            Zdroj: SMS_Kontakty.xlsx
+            Zdroj: právě nahraný Excel
           </div>
         </div>
 
@@ -624,24 +624,23 @@ dialog::backdrop{
         <div class="file-box">
 
           <div class="file-title">
-            Načíst kontakty
+            Nahrát novou tabulku
           </div>
 
           <div class="file-description">
-            Vyber soubor SMS_Kontakty.xlsx. Soubor ani telefonní čísla
-            se neukládají do GitHubu.
+            Při každém použití vyber aktuální soubor Excel (.xlsx nebo .xls). Nová tabulka nahradí předchozí seznam. Soubor ani telefonní čísla se neukládají do GitHubu.
           </div>
 
           <div class="file-row">
 
             <label class="file-button" for="excelFile">
-              Načíst kontakty z Excelu
+              Vybrat Excel tabulku
             </label>
 
             <input
               id="excelFile"
               type="file"
-              accept=".xlsx,.xlsm"
+              accept=".xlsx,.xls,.xlsm"
               hidden
             >
 
@@ -698,7 +697,7 @@ dialog::backdrop{
 
         <div id="people" class="people">
           <div class="empty">
-            Nejprve načti soubor SMS_Kontakty.xlsx.
+            Nejprve nahraj aktuální Excel tabulku.
           </div>
         </div>
 
@@ -758,7 +757,7 @@ dialog::backdrop{
         </button>
 
         <p class="note">
-          Po kontrole vytvoří web soubor KUVAG_SMS.txt.
+          Po kontrole vytvoří web soubor SMS.text.
           Tento soubor následně načteš v aplikaci SMS v telefonu.
           Samotný web SMS neodesílá.
         </p>
@@ -796,7 +795,7 @@ dialog::backdrop{
 
     <p>
       Zkontroluj počet příjemců a text. Tlačítko
-      „Připravit pro telefon“ pouze stáhne soubor KUVAG_SMS.txt.
+      „Připravit pro telefon“ pouze stáhne soubor SMS.text.
     </p>
 
     <div
@@ -1436,7 +1435,7 @@ downloadBatch.addEventListener("click", () => {
     document.createElement("a");
 
   link.href = url;
-  link.download = "KUVAG_SMS.txt";
+  link.download = "SMS.text";
 
   document.body.appendChild(link);
 
@@ -1453,7 +1452,7 @@ downloadBatch.addEventListener("click", () => {
     "Rozesílka pro " +
     chosen.length +
     " příjemců byla připravena.\n\n" +
-    "Soubor KUVAG_SMS.txt nyní přenes do telefonu. " +
+    "Soubor SMS.text nyní přenes do telefonu. " +
     "V aplikaci SMS zvol " +
     "„Načíst připravenou rozesílku“."
   );
