@@ -3,7 +3,11 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-dependencies {\n    implementation("androidx.activity:activity-ktx:1.9.3")\n}\n\nandroid {
+dependencies {
+    implementation("androidx.activity:activity-ktx:1.9.3")
+}
+
+android {
     namespace = "cz.bkohoutova.sms"
     compileSdk = 35
 
