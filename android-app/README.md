@@ -30,3 +30,5 @@ Build workflow: `.github/workflows/android-apk.yml`.
 APK build check update.
 
 Java/Kotlin compile targets set to JVM 17.
+
+O2 network code comparison adjusted for Android's numeric MNC value.
