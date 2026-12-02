@@ -23,3 +23,6 @@ Alternativně workflow GitHub Actions sestaví debug APK při každém pushi zm�
 
 ## Formát souboru
 JSON verze 1 s poli `version`, `createdAt`, `message` a `recipients[]` obsahujícími `name`, `personalNumber` a `phone`.
+
+
+Build workflow: `.github/workflows/android-apk.yml`.
