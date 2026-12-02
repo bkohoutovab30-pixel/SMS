@@ -28,3 +28,5 @@ JSON verze 1 s poli `version`, `createdAt`, `message` a `recipients[]` obsahují
 Build workflow: `.github/workflows/android-apk.yml`.
 
 APK build check update.
+
+Java/Kotlin compile targets set to JVM 17.
